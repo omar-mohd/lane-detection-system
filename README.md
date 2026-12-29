@@ -35,7 +35,7 @@ Left to right: pre-processed input, true lanes, predicted lanes.
 ```
 git clone https://github.com/omar-mohd/lane-detection-system.git
 cd lane-detection-system/Presentation
-pip install tensorflow opencv-python pillow numpy
+pip install -r requirements.txt
 python laneV4.py
 ```
 

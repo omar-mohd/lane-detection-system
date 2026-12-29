@@ -18,9 +18,9 @@ PIPELINE EXPLAINED (PLAIN TERMS)
 ==================================================
 
 1. PREPROCESSING
-   Each road image is enhanced with CLAHE (contrast enhancement) so lane
-   markings stand out better in shadows or glare, then a region-of-interest
-   mask blacks out the sky and irrelevant areas, keeping just the road.
+   CLAHE (contrast enhancement) is switched off for this run, so images
+   keep their original contrast. A region-of-interest mask blacks out the
+   sky and irrelevant areas, keeping just the road.
 
 2. LABELS
    The TuSimple dataset gives lane positions as coordinate points, not
