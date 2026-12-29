@@ -1,0 +1,48 @@
+LANE DETECTION MODEL -- TRAINING SUMMARY
+==================================================
+
+MODEL
+  Parameters: 389,500
+
+TEST SET PERFORMANCE
+  Mean IoU:            0.5130
+  Mean Dice:           0.6716
+  Precision:           0.6363
+  FPR:                 0.0089
+  FNR:                 0.2966
+  FPS:                 10.64
+  Inference Time (ms): 93.98
+
+==================================================
+PIPELINE EXPLAINED (PLAIN TERMS)
+==================================================
+
+1. PREPROCESSING
+   Each road image is enhanced with CLAHE (contrast enhancement) so lane
+   markings stand out better in shadows or glare, then a region-of-interest
+   mask blacks out the sky and irrelevant areas, keeping just the road.
+
+2. LABELS
+   The TuSimple dataset gives lane positions as coordinate points, not
+   ready-made masks. We draw lines through those points to build a binary
+   mask image: white where a lane is, black everywhere else.
+
+3. MODEL
+   A lightweight U-Net looks at the preprocessed image and predicts, for
+   every pixel, how likely it is to be part of a lane marking. It's
+   "lightweight" because it uses depthwise-separable convolutions instead
+   of standard ones, keeping the parameter count small enough to run
+   quickly without needing a powerful GPU.
+
+4. TRAINING
+   The model is shown many road images and their correct lane masks, and
+   gradually adjusts itself to make its predictions match. A combined
+   loss function (cross-entropy + Dice) helps it learn even though lane
+   pixels are a small fraction of each image.
+
+5. EVALUATION
+   The trained model is tested on images it has never seen. IoU and Dice
+   measure how well the predicted lane mask overlaps the true one.
+   Precision/FPR/FNR describe pixel-level correctness (false alarms vs.
+   missed lane pixels). FPS and inference time measure how fast the model
+   runs per image, which matters for real-time use in a moving vehicle.
